@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة مرتب المسوقين - لين</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="حاسبة مرتب مسوقي شركة لين - احسب مرتب المسوقين بسهولة">
+    <meta name="keywords" content="لين, مرتب المسوقين, حاسبة مرتب, مسوقين سوشيال ميديا">
+    <meta name="author" content="شركة لين">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💰</text></svg>">
+</head>
+<body>
+    <!-- الخلفية المتحركة -->
+    <div class="background-animation"></div>
+    
+    <!-- الحاوية الرئيسية -->
+    <div class="container">
+        <!-- الشريط العلوي -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">💼</span>
+                <h1>حاسبة مرتب المسوقين</h1>
+                <div class="company-badge">
+                    <span class="badge-text">لين</span>
+                </div>
+            </div>
+            <div class="subtitle">
+                <p>نظام متكامل لحساب مرتبات فريق التسويق الرقمي</p>
+            </div>
+        </header>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <!-- بطاقة الحاسبة -->
+            <div class="calculator-card active" id="calculator-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h2>أدخل بيانات المسوق</h2>
+                    <p>املأ الحقول التالية لحساب المرتب</p>
+                </div>
+                
+                <div class="card-body">
+                    <form id="salary-form">
+                        <!-- حقل اسم المسوق -->
+                        <div class="form-group">
+                            <label for="marketer-name">
+                                <i class="fas fa-user-tie"></i>
+                                اسم المسوق
+                            </label>
+                            <div class="input-group">
+                                <input type="text" 
+                                       id="marketer-name" 
+                                       placeholder="أدخل اسم المسوق بالكامل" 
+                                       required
+                                       minlength="2"
+                                       maxlength="50">
+                                <div class="input-icon">
+                                    <i class="fas fa-pen"></i>
+                                </div>
+                            </div>
+                            <div class="form-hint">
+                                يجب أن يكون الاسم مكون من حرفين على الأقل
+                            </div>
+                        </div>
+
+                        <!-- حقل المرتب -->
+                        <div class="form-group">
+                            <label for="salary">
+                                <i class="fas fa-money-bill-wave"></i>
+                                المرتب الأساسي (جنيه)
+                            </label>
+                            <div class="input-group">
+                                <input type="number" 
+                                       id="salary" 
+                                       placeholder="أدخل قيمة المرتب الأساسي" 
+                                       required
+                                       min="0"
+                                       max="1000000"
+                                       step="100">
+                                <div class="input-icon">
+                                    <i class="fas fa-coins"></i>
+                                </div>
+                            </div>
+                            <div class="form-hint">
+                                أدخل قيمة المرتب الأساسي بدون عمولة أو حوافز
+                            </div>
+                        </div>
+
+                        <!-- معلومات إضافية (اختياري) -->
+                        <div class="accordion">
+                            <div class="accordion-header">
+                                <span><i class="fas fa-plus-circle"></i> معلومات إضافية (اختياري)</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="form-group">
+                                    <label for="commission">
+                                        <i class="fas fa-percentage"></i>
+                                        نسبة العمولة (%)
+                                    </label>
+                                    <div class="input-group">
+                                        <input type="number" 
+                                               id="commission" 
+                                               placeholder="نسبة العمولة" 
+                                               min="0"
+                                               max="100"
+                                               step="0.5"
+                                               value="0">
+                                        <div class="input-icon">
+                                            <i class="fas fa-chart-line"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="bonus">
+                                        <i class="fas fa-gift"></i>
+                                        الحوافز الإضافية (جنيه)
+                                    </label>
+                                    <div class="input-group">
+                                        <input type="number" 
+                                               id="bonus" 
+                                               placeholder="قيمة الحوافز" 
+                                               min="0"
+                                               step="100"
+                                               value="0">
+                                        <div class="input-icon">
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="deductions">
+                                        <i class="fas fa-minus-circle"></i>
+                                        الخصومات (جنيه)
+                                    </label>
+                                    <div class="input-group">
+                                        <input type="number" 
+                                               id="deductions" 
+                                               placeholder="قيمة الخصومات" 
+                                               min="0"
+                                               step="100"
+                                               value="0">
+                                        <div class="input-icon">
+                                            <i class="fas fa-file-invoice-dollar"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- زر العرض -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn-submit">
+                                <i class="fas fa-eye"></i>
+                                <span>عرض المحفظة</span>
+                                <div class="btn-wave"></div>
+                            </button>
+                            
+                            <div class="quick-actions">
+                                <button type="button" class="btn-quick" data-salary="5000">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>5,000 ج.س</span>
+                                </button>
+                                <button type="button" class="btn-quick" data-salary="7500">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>7,500 ج.س</span>
+                                </button>
+                                <button type="button" class="btn-quick" data-salary="10000">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>10,000 ج.س</span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- إحصائيات سريعة -->
+                    <div class="quick-stats">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="total-marketers">0</span>
+                                <span class="stat-label">مسوق مضاف</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="total-salaries">0 ج.س</span>
+                                <span class="stat-label">إجمالي المرتبات</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="highest-salary">0 ج.س</span>
+                                <span class="stat-label">أعلى مرتب</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-footer">
+                    <p>
+                        <i class="fas fa-info-circle"></i>
+                        سيتم عرض تفاصيل المحفظة المالية للمسوق في الصفحة التالية
+                    </p>
+                </div>
+            </div>
+
+            <!-- بطاقة المحفظة (مخفية في البداية) -->
+            <div class="wallet-card" id="wallet-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <button class="btn-back" onclick="goBackToCalculator()">
+                        <i class="fas fa-arrow-right"></i>
+                        رجوع
+                    </button>
+                    <h2>المحفظة المالية</h2>
+                    <p>تفاصيل مرتب المسوق</p>
+                </div>
+                
+                <div class="card-body">
+                    <!-- بطاقة المسوق -->
+                    <div class="marketer-card">
+                        <div class="marketer-header">
+                            <div class="marketer-avatar">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="marketer-info">
+                                <h3 id="wallet-name">--</h3>
+                                <span class="marketer-id" id="wallet-id">#0000</span>
+                                <div class="marketer-status active">
+                                    <i class="fas fa-circle"></i>
+                                    مسوق نشط
+                                </div>
+                            </div>
+                            <div class="marketer-badge">
+                                <span>مسوق معتمد</span>
+                            </div>
+                        </div>
+                        
+                        <div class="marketer-details">
+                            <div class="detail-item">
+                                <span class="detail-label">تاريخ الإضافة</span>
+                                <span class="detail-value" id="wallet-date">--</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">رقم التسجيل</span>
+                                <span class="detail-value" id="wallet-register">--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تفاصيل المرتب -->
+                    <div class="salary-breakdown">
+                        <h3 class="section-title">
+                            <i class="fas fa-receipt"></i>
+                            تفاصيل المرتب
+                        </h3>
+                        
+                        <div class="breakdown-grid">
+                            <!-- المرتب الأساسي -->
+                            <div class="breakdown-item primary">
+                                <div class="breakdown-icon">
+                                    <i class="fas fa-money-check-alt"></i>
+                                </div>
+                                <div class="breakdown-info">
+                                    <span class="breakdown-label">المرتب الأساسي</span>
+                                    <span class="breakdown-value" id="basic-salary">0 ج.س</span>
+                                </div>
+                                <div class="breakdown-percentage">
+                                    <span>100%</span>
+                                </div>
+                            </div>
+
+                            <!-- العمولة -->
+                            <div class="breakdown-item commission">
+                                <div class="breakdown-icon">
+                                    <i class="fas fa-percentage"></i>
+                                </div>
+                                <div class="breakdown-info">
+                                    <span class="breakdown-label">العمولة</span>
+                                    <span class="breakdown-value" id="commission-amount">+0 ج.س</span>
+                                </div>
+                                <div class="breakdown-percentage">
+                                    <span id="commission-percent">0%</span>
+                                </div>
+                            </div>
+
+                            <!-- الحوافز -->
+                            <div class="breakdown-item bonus">
+                                <div class="breakdown-icon">
+                                    <i class="fas fa-gift"></i>
+                                </div>
+                                <div class="breakdown-info">
+                                    <span class="breakdown-label">الحوافز الإضافية</span>
+                                    <span class="breakdown-value" id="bonus-amount">+0 ج.س</span>
+                                </div>
+                            </div>
+
+                            <!-- الخصومات -->
+                            <div class="breakdown-item deduction">
+                                <div class="breakdown-icon">
+                                    <i class="fas fa-minus-circle"></i>
+                                </div>
+                                <div class="breakdown-info">
+                                    <span class="breakdown-label">الخصومات</span>
+                                    <span class="breakdown-value" id="deduction-amount">-0 ج.س</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- الإجمالي -->
+                        <div class="total-salary">
+                            <div class="total-label">
+                                <i class="fas fa-calculator"></i>
+                                <span>الإجمالي النهائي</span>
+                            </div>
+                            <div class="total-amount" id="total-amount">
+                                0 ج.س
+                            </div>
+                        </div>
+
+                        <!-- شريط التقدم -->
+                        <div class="progress-section">
+                            <h4>مستوى الأداء</h4>
+                            <div class="progress-container">
+                                <div class="progress-bar" id="performance-bar">
+                                    <div class="progress-fill"></div>
+                                </div>
+                                <div class="progress-labels">
+                                    <span>مبتدئ</span>
+                                    <span>متوسط</span>
+                                    <span>متقدم</span>
+                                    <span>متميز</span>
+                                </div>
+                            </div>
+                            <div class="performance-info" id="performance-text">
+                                أداء متوازن - يمكنك تحسين أدائك
+                            </div>
+                        </div>
+
+                        <!-- قائمة الإجراءات -->
+                        <div class="actions-grid">
+                            <button class="action-btn print" onclick="printSalary()">
+                                <i class="fas fa-print"></i>
+                                <span>طباعة</span>
+                            </button>
+                            
+                            <button class="action-btn save" onclick="saveSalary()">
+                                <i class="fas fa-save"></i>
+                                <span>حفظ</span>
+                            </button>
+                            
+                            <button class="action-btn share" onclick="shareSalary()">
+                                <i class="fas fa-share-alt"></i>
+                                <span>مشاركة</span>
+                            </button>
+                            
+                            <button class="action-btn history" onclick="viewHistory()">
+                                <i class="fas fa-history"></i>
+                                <span>السجل</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-footer">
+                    <div class="footer-note">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>جميع البيانات محمية ومشفرة وفقاً لسياسة الخصوصية في شركة لين</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- الفوتر -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="brand-logo">
+                        <span>لين</span>
+                    </div>
+                    <p>نظام إدارة مرتبات المسوقين</p>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#" class="footer-link">
+                        <i class="fas fa-question-circle"></i>
+                        المساعدة
+                    </a>
+                    <a href="#" class="footer-link">
+                        <i class="fas fa-file-contract"></i>
+                        الشروط
+                    </a>
+                    <a href="#" class="footer-link">
+                        <i class="fas fa-lock"></i>
+                        الخصوصية
+                    </a>
+                </div>
+                
+                <div class="footer-copyright">
+                    <p>© 2023 شركة لين. جميع الحقوق محفوظة.</p>
+                    <p class="version">الإصدار 1.0.0</p>
+                </div>
+            </div>
+            
+            <!-- شعار لين -->
+            <div class="leen-badge">
+                <div class="leen-logo">
+                    <span>ل</span>
+                    <span>ي</span>
+                    <span>ن</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    
+    <!-- التأثيرات -->
+    <script>
+        // تحميل التأثيرات عند تحميل الصفحة
+        window.addEventListener('load', function() {
+            document.body.classList.add('loaded');
+        });
+    </script>
+</body>
+</html>
